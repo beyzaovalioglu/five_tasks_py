@@ -30,13 +30,53 @@ def creating_session(subsession):
     for player in subsession.get_players():
         participant = player.participant
 
-        # Draw two distinct tasks in the order this participant will see them.
+        # ---------------------------------------
+        # MEETING DEMO ONLY
+        # ---------------------------------------
+
+        if subsession.session.config['name'] == 'meeting_demo':
+
+            previews = [
+                'urns',
+                'knowledge',
+                'inventory',
+                'decoding',
+                'robots',
+            ]
+
+            number = player.id_in_subsession
+
+            # First 10 participants have fixed assignments.
+            if number <= 10:
+
+                index = (number - 1) % 5
+
+                participant.task_order = [
+                    previews[index],
+                    previews[(index + 1) % 5]
+                ]
+
+                participant.condition = (
+                    'exogenous' if number <= 5
+                    else 'endogenous'
+                )
+
+                participant.treatment = 'high'
+
+                continue
+
+        # ---------------------------------------
+        # NORMAL RANDOM ASSIGNMENT
+        # Also applies to P11–P15 in meeting demo
+        # ---------------------------------------
+
         participant.task_order = random.sample(tasks, 2)
 
-        # Assign the condition with equal probability.
-        participant.condition = random.choice(['endogenous', 'exogenous'])
+        participant.condition = random.choice([
+            'endogenous',
+            'exogenous'
+        ])
 
-        # Assign Low, High, or Choice with probabilities 25%, 50%, and 25%.
         participant.treatment = random.choices(
             ['low', 'high', 'choice'],
             weights=[1, 2, 1],

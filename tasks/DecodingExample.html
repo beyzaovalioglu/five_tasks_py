@@ -1,0 +1,20 @@
+{{ block title }}Pre-experiment example{{ endblock }}
+{{ block content }}
+{{ include 'tasks/UrnTheme.html' }}
+<div class="urn-game">
+    {{ include 'tasks/AssignmentLine.html' }}
+    <section class="panel example" data-decoder-example="yes">
+        <h3>Another participant’s attempt</h3>
+        {{ if participant.condition == 'exogenous' }}
+            <p>The participant performed close to the task average.</p>
+        {{ endif }}
+        <p>This person used a different input with the same hidden rule.</p>
+        <div class="metrics">
+            <div class="metric">Input<strong>[pending]</strong></div>
+            <div class="metric">Their first step<strong>[pending]</strong></div>
+            <div class="metric">Their final answer<strong>[pending]</strong></div>
+        </div>
+    </section>
+    <button type="submit" class="btn btn-primary">Continue to your message →</button>
+</div>
+{{ endblock }}

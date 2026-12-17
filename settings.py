@@ -1,8 +1,19 @@
 from os import environ
 
 SESSION_CONFIGS = [
-    dict(name='click_demo', display_name='Five-task study — random assignment',
-         app_sequence=['assignment', 'tasks'], num_demo_participants=10),
+    dict(
+        name='click_demo',
+        display_name='Five-task study — random assignment',
+        app_sequence=['assignment', 'tasks'],
+        num_demo_participants=10,
+    ),
+
+    dict(
+        name='meeting_demo',
+        display_name='Meeting demo — task previews and random assignment',
+        app_sequence=['assignment', 'tasks'],
+        num_demo_participants=15,
+    ),
 ]
 
 SESSION_CONFIG_DEFAULTS = dict(

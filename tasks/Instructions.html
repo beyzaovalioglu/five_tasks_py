@@ -1,14 +1,66 @@
-{{ block title }}Task {{ player.position }} · {{ player.task }}{{ endblock }}
+{{ block title }}Task {{ player.position }} · {{ if player.task == 'urns' }}Two urns{{ else }}{{ player.task }}{{ endif }}{{ endblock }}
 {{ block content }}
 {{ if player.task == 'urns' }}
-<p>Each round shows two urns with ten balls each. Left always has a red majority. Right always has a blue majority. The counts change across rounds. Each labelled circle represents one ball.</p>
-<p>Each round independently, the computer chooses the source urn with equal probability, then draws one ball uniformly from it. After seeing its colour, enter the probability (0–100%) that it came from the left urn.</p>
-<p>Accuracy is measured against the probability implied by the current compositions and the draw. Your score is 2 × (1 − squared error), using probabilities between 0 and 1. For example, an error of 0.10 earns 1.98 points.</p>
-{{ elif player.task == 'knowledge' }}
-<p>Answer one question per round by selecting one of four options. A correct answer scores 1, an incorrect answer scores 0. Unfilled question-bank entries are labelled practice items.</p>
+{{ include 'tasks/UrnTheme.html' }}
+<div class="urn-game">
+    <section class="hero">
+        <h3>Which urn did the ball come from?</h3>
+        <p>Each urn holds ten balls. The left urn always has more red balls than blue.
+        The right urn always has more blue balls than red. The counts change each round.</p>
+    </section>
+    <section class="panel">
+        <h3>How each round works</h3>
+        <ol>
+            <li>The computer selects one urn with a 50% chance for each, independently every round.</li>
+            <li>It draws one ball at random from that urn. You see the ball’s colour and both urns’ compositions.</li>
+            <li>Enter the probability, from 0% to 100%, that the ball came from the left urn.</li>
+        </ol>
+        <p>You receive feedback after each of the ten rounds.</p>
+        <p class="note">Your score is 2 × (1 − squared error). We compare your estimate with the probability implied by the draw and the two compositions, using probabilities between 0 and 1. An error of 0.10 earns 1.98 points.</p>
+    </section>
+    {{ next_button }}
+</div>
 {{ else }}
-<p>Click the named option. A correct click scores 1, an incorrect click scores 0.</p>
+{{ include 'tasks/UrnTheme.html' }}
+<div class="urn-game">
+<section class="hero">
+{{ if player.task == 'decoding' }}
+<h3>Discover the secret rule</h3>
+<p>Each message has four digits. The same two hidden steps apply in all ten rounds.
+First, rearrange the four digits. Then change one or more of them.
+Each digit stays in a separate position, so repeated digits are allowed.</p>
+<p>Enter your best guess for both steps. You will see the correct final answer
+after each attempt.{{ if player.decode_show_step }} You will also see the correct first step.{{ endif }}</p>
+<p>Only the final answer determines whether you solved the message.
+If this decision is selected for payment, an exact final answer earns 2 points.</p>
+{{ elif player.task == 'inventory' }}
+<h3>Choose how much stock to order</h3>
+<p>In each case, order before you learn demand. You pay the purchase cost
+for every unit. You sell up to the number of units demanded.
+Each leftover unit earns the salvage value. Unmet demand earns nothing.</p>
+<p>Profit equals sales revenue plus salvage revenue minus the purchase cost
+of all units ordered. Expected profit is the probability-weighted average
+of profit across all possible demand levels.</p>
+<p>Choose the order with the highest expected profit. If this decision is
+selected for payment, that order earns 2 points. Any other order earns zero.
+Realized profit is feedback only. Each case starts with a new store.</p>
+{{ elif player.task == 'knowledge' }}
+<h3>General knowledge</h3>
+<p>Answer one question per round by selecting one of four options. A correct answer scores 1, an incorrect answer scores 0. Unfilled question-bank entries are labelled practice items.</p>
+{{ elif player.task == 'robots' }}
+<h3>Inspect each robot</h3>
+<p>A factory uses one hidden inspection rule for all ten robots.
+Several visible features matter. Other features may be irrelevant.</p>
+<p>Choose Accept if you think the robot passes inspection, or Reject
+if you think it fails. Give your best guess in the first round.
+After each decision you will see the correct classification.</p>
+<p>If a decision is selected for payment, a correct classification earns
+2 points. An incorrect classification earns zero.</p>
 {{ endif }}
-<p>There are ten rounds. You receive feedback on your own decision after each round.</p>
+</section>
+<section class="panel"><p>There are ten rounds. You receive feedback on your own decision after each round.</p></section>
 {{ next_button }}
+</div>
+{{ endif }}
 {{ endblock }}
+

@@ -1,5 +1,8 @@
 {{ block title }}Example choices · {{ player.task }}{{ endblock }}
 {{ block content }}
+{{ include 'tasks/UrnTheme.html' }}
+<div class="urn-game">
+<section class="panel">
 <p>For each price, choose between seeing an example in every round of this task at that price, or completing the task without examples for free. The price applies once for the entire task.</p>
 {{ if average_info }}<p>If you see an example, it will be from an average performer.</p>{{ endif }}
 <p>If your choices determine access, one row will be drawn at random. The option you select in that row will apply. Otherwise, access is assigned and your answers are recorded only.</p>
@@ -9,5 +12,7 @@
 <td><label><input required type="radio" name="{{ row.field }}" value="Example"> Example</label></td>
 <td><label><input required type="radio" name="{{ row.field }}" value="No example"> No example</label>{{ formfield_errors row.field }}</td></tr>
 {{ endfor }}</tbody></table>
+</section>
 {{ next_button }}
+</div>
 {{ endblock }}

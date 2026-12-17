@@ -1,0 +1,17 @@
+{{ block title }}Decode the message{{ endblock }}
+{{ block content }}
+{{ include 'tasks/UrnTheme.html' }}
+<div class="urn-game">
+    {{ include 'tasks/AssignmentLine.html' }}
+    <section class="panel">
+        <div class="metric">Your input
+            <strong style="letter-spacing:.35em">{{ player.decode_input }}</strong>
+        </div>
+        <p class="mt-3">Use the same two steps in every round. Enter four digits in
+        each box, without spaces. If you are unsure, give your best guess.</p>
+        {{ formfield 'decode_step' }}
+        {{ formfield 'decode_final' }}
+        <button type="submit" class="btn btn-primary">Submit message →</button>
+    </section>
+</div>
+{{ endblock }}

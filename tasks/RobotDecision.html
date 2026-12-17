@@ -1,0 +1,16 @@
+{{ block title }}Robot inspection{{ endblock }}
+{{ block content }}
+{{ include 'tasks/UrnTheme.html' }}
+<div class="urn-game">
+    {{ include 'tasks/AssignmentLine.html' }}
+    <section class="panel">
+        {{ include 'tasks/RobotDiagram.html' }}
+        <h3 style="text-align:center">Should this robot pass inspection?</h3>
+        <div class="jars" style="max-width:440px;margin:auto">
+            <button class="answer-tile" type="submit" name="robot_answer" value="Accept">Accept</button>
+            <button class="answer-tile" type="submit" name="robot_answer" value="Reject">Reject</button>
+        </div>
+        {{ formfield_errors 'robot_answer' }}
+    </section>
+</div>
+{{ endblock }}

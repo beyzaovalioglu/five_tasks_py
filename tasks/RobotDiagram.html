@@ -1,0 +1,51 @@
+<figure style="text-align:center;margin:0 auto 1rem">
+    <svg data-robot="inspection" viewBox="0 0 300 272" role="img"
+         style="display:block;margin:auto;width:100%;max-width:280px"
+         aria-label="Robot with {{ player.robot_eyes }} eye(s), {{ player.robot_tip }} antenna tip, {{ player.robot_buttons }} buttons, {{ player.robot_colour }} body and {{ player.robot_hands }} hands">
+        <ellipse cx="150" cy="258" rx="92" ry="9" fill="#ece9f7"/>
+        <g stroke="#302952" stroke-width="4" stroke-linejoin="round">
+            <path d="M150 48V23" stroke-linecap="round"/>
+            {{ if player.robot_tip == 'round' }}
+                <circle cx="150" cy="17" r="12" fill="#ffc957"/>
+            {{ else }}
+                <rect x="139" y="6" width="22" height="22" rx="1" fill="#ffc957"/>
+            {{ endif }}
+            <rect x="60" y="68" width="180" height="36" rx="12" fill="#afa9d5"/>
+            <rect x="129" y="119" width="42" height="35" rx="6" fill="#afa9d5"/>
+            <rect x="74" y="42" width="152" height="90" rx="26" fill="#ebeaf7"/>
+            <rect x="87" y="55" width="126" height="53" rx="20" fill="#302952"/>
+            <g fill="#a8f4ef" stroke="none">
+                {{ if player.robot_eyes == 2 }}
+                    <circle cx="122" cy="81" r="12"/><circle cx="178" cy="81" r="12"/>
+                {{ else }}
+                    <circle cx="150" cy="81" r="12"/>
+                {{ endif }}
+            </g>
+            <path d="M138 118h24" stroke-linecap="round"/>
+            <path d="M112 153H75Q51 153 51 183V193H69V183Q69 172 80 172H112Z
+                     M188 153H225Q249 153 249 183V193H231V183Q231 172 220 172H188Z"
+                  fill="#afa9d5"/>
+            {{ if player.robot_hands == 'round' }}
+                <circle cx="60" cy="203" r="18" fill="#ebeaf7"/>
+                <circle cx="240" cy="203" r="18" fill="#ebeaf7"/>
+            {{ else }}
+                <rect x="43" y="186" width="34" height="34" rx="4" fill="#ebeaf7"/>
+                <rect x="223" y="186" width="34" height="34" rx="4" fill="#ebeaf7"/>
+            {{ endif }}
+            <path d="M106 215h29v33h-29z M165 215h29v33h-29z" fill="#afa9d5"/>
+            <rect x="91" y="238" width="48" height="19" rx="8" fill="#ebeaf7"/>
+            <rect x="161" y="238" width="48" height="19" rx="8" fill="#ebeaf7"/>
+            <rect x="90" y="143" width="120" height="81" rx="20"
+                  fill="{{ if player.robot_colour == 'teal' }}#42c5bb{{ elif player.robot_colour == 'violet' }}#a791f4{{ else }}{{ player.robot_colour }}{{ endif }}"/>
+            <path d="M108 155h84" stroke="white" opacity=".42" stroke-linecap="round"/>
+            <g fill="#ffdc78" stroke-width="3">
+                {{ if player.robot_buttons == 3 }}
+                    <circle cx="121" cy="185" r="10"/><circle cx="150" cy="185" r="10"/><circle cx="179" cy="185" r="10"/>
+                {{ else }}
+                    <circle cx="134" cy="185" r="10"/><circle cx="166" cy="185" r="10"/>
+                {{ endif }}
+            </g>
+        </g>
+    </svg>
+    <figcaption class="counts">{{ player.robot_eyes }} {{ if player.robot_eyes == 1 }}eye{{ else }}eyes{{ endif }} · {{ player.robot_tip }} tip · {{ player.robot_buttons }} buttons · {{ player.robot_colour }} body · {{ player.robot_hands }} hands</figcaption>
+</figure>

@@ -1,0 +1,33 @@
+{{ block title }}Inventory ordering{{ endblock }}
+{{ block content }}
+{{ include 'tasks/UrnTheme.html' }}
+<div class="urn-game">
+    {{ include 'tasks/AssignmentLine.html' }}
+    <section class="panel">
+        <h3>Your store · amounts per unit</h3>
+        <div class="metrics">
+            <div class="metric">Purchase cost<strong>{{ player.purchase_cost }}</strong></div>
+            <div class="metric">Selling price<strong>{{ player.selling_price }}</strong></div>
+            <div class="metric">Salvage value<strong>{{ player.salvage_value }}</strong></div>
+        </div>
+    </section>
+    <div class="layout">
+        <section class="panel">
+            <h3>Customer demand</h3>
+            <table class="table">
+                <thead><tr><th>Units</th><th>Probability</th></tr></thead>
+                <tbody>
+                {{ for row in distribution }}
+                    <tr><td>{{ row.units }}</td><td>{{ row.pct }}%</td></tr>
+                {{ endfor }}
+                </tbody>
+            </table>
+        </section>
+        <section class="panel quiz">
+            <h3>Your order</h3>
+            {{ formfield 'order_quantity' }}
+            <button type="submit" class="btn btn-primary">Submit order →</button>
+        </section>
+    </div>
+</div>
+{{ endblock }}

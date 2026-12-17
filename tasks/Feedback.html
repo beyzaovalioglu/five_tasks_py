@@ -1,8 +1,80 @@
 {{ block title }}Your result · Round {{ player.task_round }}{{ endblock }}
 {{ block content }}
 {{ if player.task == 'urns' }}
-<p>Your estimate: {{ player.probability_left }}%. Probability implied by the draw and compositions: {{ posterior_pct }}%.</p>
-<p>Accuracy score: {{ player.score }} out of 2.</p>
-{{ else }}<p>{{ if player.correct }}Correct{{ else }}Incorrect{{ endif }} · Your score: {{ player.score }} out of 1.</p>{{ endif }}
-{{ next_button }}
+{{ include 'tasks/UrnTheme.html' }}
+<div class="urn-game">
+    <section class="panel">
+        <h3>Probability of the left urn</h3>
+        <div class="metrics">
+            <div class="metric">Your estimate<strong>{{ player.probability_left }}%</strong></div>
+            <div class="metric">Probability given the draw<strong>{{ posterior_pct }}%</strong></div>
+            <div class="metric">Accuracy score<strong>{{ player.score }} / 2</strong></div>
+        </div>
+    </section>
+    {{ next_button }}
+</div>
+{{ elif player.task == 'decoding' }}
+{{ include 'tasks/UrnTheme.html' }}
+<div class="urn-game">
+    <section class="panel">
+        <h3>{{ if player.correct }}Correct final answer{{ else }}Incorrect final answer{{ endif }}</h3>
+        <p>Input <strong>{{ player.decode_input }}</strong></p>
+        <table class="table">
+    <thead><tr><th>Stage</th><th>Your entry</th><th>Correct answer</th></tr></thead>
+    <tbody>
+        {{ if player.decode_show_step }}
+            <tr data-first-step="shown">
+                <th>First step</th>
+                <td>{{ player.decode_step }}</td>
+                <td>{{ player.decode_key_step }}</td>
+            </tr>
+        {{ endif }}
+        <tr><th>Final answer</th><td>{{ player.decode_final }}</td>
+            <td>{{ player.decode_key_final }}</td></tr>
+    </tbody>
+</table>
+    </section>
+    {{ next_button }}
+</div>
+{{ elif player.task == 'robots' }}
+{{ include 'tasks/UrnTheme.html' }}
+<div class="urn-game">
+    <section class="panel" data-robot-feedback="yes">
+        <h3>{{ if player.correct }}Correct{{ else }}Incorrect{{ endif }}</h3>
+        {{ include 'tasks/RobotDiagram.html' }}
+        <div class="jars">
+            <div class="metric">Your choice<strong>{{ player.robot_answer }}</strong></div>
+            <div class="metric">Correct classification<strong>{{ player.robot_key }}</strong></div>
+        </div>
+    </section>
+    {{ next_button }}
+</div>
+{{ elif player.task == 'inventory' }}
+{{ include 'tasks/UrnTheme.html' }}
+<div class="urn-game">
+    <section class="panel">
+        <h3>Your store</h3>
+        <div class="metrics">
+            <div class="metric">Your order<strong>{{ player.order_quantity }}</strong></div>
+            <div class="metric">Realized demand<strong>{{ player.realized_demand }}</strong></div>
+            <div class="metric">Realized profit<strong>{{ player.realized_profit }}</strong></div>
+        </div>
+        <p class="mt-3">Units sold: {{ player.units_sold }} · Left over: {{ player.unsold_units }}</p>
+        <p>Realized profit depends on the draw. Payment for a selected order depends on expected profit.</p>
+    </section>
+    {{ next_button }}
+</div>
+{{ else }}
+{{ include 'tasks/UrnTheme.html' }}
+<div class="urn-game">
+    <section class="panel">
+        <h3>{{ if player.correct }}Correct{{ else }}Incorrect{{ endif }}</h3>
+        <div class="jars">
+            <div class="metric">Your answer<strong>{{ answer_text }}</strong></div>
+            <div class="metric">Your score<strong>{{ player.score }} / 1</strong></div>
+        </div>
+    </section>
+    {{ next_button }}
+</div>
+{{ endif }}
 {{ endblock }}

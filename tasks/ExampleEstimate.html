@@ -1,22 +1,23 @@
-{{ block title }}The example participant{{ endblock }}
-
+{{ block title }}{{ if player.task == 'urns' }}Pre-experiment example{{ else }}The example participant{{ endif }}{{ endblock }}
 {{ block content }}
-{{ if player.task == 'urns' }}
-    <p>Urn round {{ player.task_round }} of 10</p>
-
-    <p>The example participant drew a ball of this colour:
-       <strong>[ball colour pending]</strong>.</p>
-
-    <p>Their prediction about which urn the ball came from was
-       <strong>[prediction pending]</strong>.</p>
-
-    {{ formfield 'example_left_red_guess' }}
-{{ else }}
-    <p>You will see answers from a participant who completed
-       10 general-knowledge questions in the pre-experiment.</p>
-
-    {{ formfield 'example_total_correct_guess' }}
-{{ endif }}
-
-{{ next_button }}
+{{ include 'tasks/UrnTheme.html' }}
+<div class="urn-game">
+    {{ include 'tasks/AssignmentLine.html' }}
+    {{ if player.task == 'urns' }}
+        <section class="panel example">
+            <h3>The other participant’s draw and prediction</h3>
+            <p>Example participant’s draw: [ball colour pending].</p>
+            <p>Example participant’s prediction: [prediction pending].</p>
+        </section>
+        <section class="panel">{{ formfield 'example_left_red_guess' }}</section>
+        <button class="btn btn-primary" type="submit">Continue to your decision →</button>
+    {{ else }}
+        <section class="panel">
+            <h3>Before you see the answers</h3>
+            <p>One participant answered ten general knowledge questions in the pre-experiment. You will see one of their answers before each of your decisions.</p>
+            {{ formfield 'example_total_correct_guess' }}
+        </section>
+        <button class="btn btn-primary" type="submit">Continue to the example →</button>
+    {{ endif }}
+</div>
 {{ endblock }}
