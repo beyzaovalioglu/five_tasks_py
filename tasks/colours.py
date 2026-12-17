@@ -1,1 +1,0 @@
-OPTIONS = ['Red', 'Blue', 'Green']
