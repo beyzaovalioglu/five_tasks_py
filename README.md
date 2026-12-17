@@ -277,18 +277,3 @@ In `tasks.csv`, identify the participant and use `player.position` and `player.t
 
 </details>
 
-### Checks before data collection
-
-Run the automated participants in a development copy with the environment activated.
-
-``` bash
-otree test click_demo 20 --export
-```
-
-For the optional meeting configuration, use `otree test meeting_demo 15 --export`. The first ten meeting participants have fixed assignments and must be excluded from any check of random allocation.
-
--   Verify both task positions, both information conditions, Low, High and both Choice outcomes. A small randomized session may miss combinations.
--   Replace every pending example and practice question. Check that the same peer is used consistently where the participant predicts one person’s total.
--   Confirm that the peer’s identity, hidden information and the scoring key are absent from the participant view. Keep real response data and credentials out of public repositories. Collapsed researcher notes in this README are publicly readable.
--   Check the payment arithmetic against exported records. Confirm that the approved payment terms match the welcome screen, task instructions and recruitment materials.
--   Pilot with people before interpreting difficulty or learning. Automated participants can test page flow and scoring but cannot establish whether participants understand the task.
